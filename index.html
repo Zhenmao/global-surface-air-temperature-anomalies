@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Surface Air Temperature Anomalies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module">
+      if (!("anchorName" in document.documentElement.style)) {
+        import("https://unpkg.com/@oddbird/css-anchor-positioning");
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <hgroup>
+        <h1>Global Surface Air Temperature Anomalies</h1>
+        <p>Reference period: 1991–2020</p>
+      </hgroup>
+
+      <fieldset class="segmented">
+        <legend>Chart Type</legend>
+        <input
+          type="radio"
+          name="chartType"
+          value="bar"
+          id="chartTypeBar"
+          checked
+        />
+        <label for="chartTypeBar">Bar Chart</label>
+        <input
+          type="radio"
+          name="chartType"
+          value="strip"
+          id="chartTypeStrip"
+        />
+        <label for="chartTypeStrip">Strip Chart</label>
+        <input
+          type="radio"
+          name="chartType"
+          value="heatmap"
+          id="chartTypeHeatmap"
+        />
+        <label for="chartTypeHeatmap">Heatmap</label>
+      </fieldset>
+
+      <div class="chart-wrapper">
+        <div id="colorLegend"></div>
+        <div id="chart"></div>
+      </div>
+
+      <footer>
+        Data source:
+        <a
+          href="https://climate.copernicus.eu/sites/default/files/2026-06/C3S_Bulletin_temp_202605_Fig1b_timeseries_anomalies_ref1991-2020_global_allmonths_DATA.csv"
+          target="_blank"
+        >
+          Global-average surface air temperature anomalies relative to 1991-2020
+          for all months
+        </a>
+      </footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script type="module" src="js/index.js"></script>
+  </body>
+</html>
